@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Job Descriptions
+  </title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <h2>
+    Job Descriptions
+  </h2>
+
+  <div class="layout">
+
+    <aside class="filters" id="filters">
+
+      <div class="filters-header">
+        <h3>Filters</h3>
+        <button type="button" class="reset-btn" id="resetBtn">Reset all</button>
+      </div>
+
+      <div class="filter-group">
+        <label for="q">Search</label>
+        <input id="q" placeholder="Search company / role / CTC">
+      </div>
+
+      <div class="filter-group range-filter" data-field="ctc">
+        <div class="range-label-row">
+          <label>CTC (LPA)</label>
+          <label class="missing-toggle">
+            <input type="checkbox" class="missing-checkbox">
+            Hide unspecified CTC
+          </label>
+        </div>
+        <div class="range-inputs">
+          <input type="number" class="range-number range-number-min" step="0.5">
+          <span>to</span>
+          <input type="number" class="range-number range-number-max" step="0.5">
+        </div>
+        <div class="dual-slider">
+          <input type="range" class="range-slider range-slider-min" step="0.5">
+          <input type="range" class="range-slider range-slider-max" step="0.5">
+          <div class="slider-track"><div class="track-fill"></div></div>
+        </div>
+        <p class="field-note">
+          A few postings are filed in USD/GBP/EUR/JPY — this slider converts
+          them to INR internally (approximate flat rate) so they rank
+          alongside rupee figures. The table always shows the amount exactly
+          as the company filed it.
+        </p>
+      </div>
+
+      <div class="filter-group range-filter" data-field="cgpa">
+        <div class="range-label-row">
+          <label>Minimum CGPA required</label>
+          <label class="missing-toggle">
+            <input type="checkbox" class="missing-checkbox">
+            Hide companies with no / unspecified CGPA criteria
+          </label>
+        </div>
+        <div class="range-inputs">
+          <input type="number" class="range-number range-number-min" step="0.1">
+          <span>to</span>
+          <input type="number" class="range-number range-number-max" step="0.1">
+        </div>
+        <div class="dual-slider">
+          <input type="range" class="range-slider range-slider-min" step="0.1">
+          <input type="range" class="range-slider range-slider-max" step="0.1">
+          <div class="slider-track"><div class="track-fill"></div></div>
+        </div>
+        <p class="field-note">
+          Companies with no CGPA criteria, or with an unspecified minimum, are
+          included by default so this filter never silently hides them.
+        </p>
+      </div>
+
+      <details class="filter-group more-filters">
+        <summary>Salary breakdown (LPA / annual, as filed by each company)</summary>
+
+        <div class="range-filter" data-field="gross">
+          <div class="range-label-row">
+            <label>Gross (per annum)</label>
+            <label class="missing-toggle">
+              <input type="checkbox" class="missing-checkbox">
+              Hide unspecified
+            </label>
+          </div>
+          <div class="range-inputs">
+            <input type="number" class="range-number range-number-min" step="10000">
+            <span>to</span>
+            <input type="number" class="range-number range-number-max" step="10000">
+          </div>
+          <div class="dual-slider">
+            <input type="range" class="range-slider range-slider-min" step="10000">
+            <input type="range" class="range-slider range-slider-max" step="10000">
+            <div class="slider-track"><div class="track-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="range-filter" data-field="fixedTakeHome">
+          <div class="range-label-row">
+            <label>Fixed take-home (per annum)</label>
+            <label class="missing-toggle">
+              <input type="checkbox" class="missing-checkbox">
+              Hide unspecified
+            </label>
+          </div>
+          <div class="range-inputs">
+            <input type="number" class="range-number range-number-min" step="10000">
+            <span>to</span>
+            <input type="number" class="range-number range-number-max" step="10000">
+          </div>
+          <div class="dual-slider">
+            <input type="range" class="range-slider range-slider-min" step="10000">
+            <input type="range" class="range-slider range-slider-max" step="10000">
+            <div class="slider-track"><div class="track-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="range-filter" data-field="baseSalary">
+          <div class="range-label-row">
+            <label>Base salary</label>
+            <label class="missing-toggle">
+              <input type="checkbox" class="missing-checkbox">
+              Hide unspecified
+            </label>
+          </div>
+          <div class="range-inputs">
+            <input type="number" class="range-number range-number-min" step="10000">
+            <span>to</span>
+            <input type="number" class="range-number range-number-max" step="10000">
+          </div>
+          <div class="dual-slider">
+            <input type="range" class="range-slider range-slider-min" step="10000">
+            <input type="range" class="range-slider range-slider-max" step="10000">
+            <div class="slider-track"><div class="track-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="range-filter" data-field="firstYearCtc">
+          <div class="range-label-row">
+            <label>1st year CTC</label>
+            <label class="missing-toggle">
+              <input type="checkbox" class="missing-checkbox">
+              Hide unspecified
+            </label>
+          </div>
+          <div class="range-inputs">
+            <input type="number" class="range-number range-number-min" step="10000">
+            <span>to</span>
+            <input type="number" class="range-number range-number-max" step="10000">
+          </div>
+          <div class="dual-slider">
+            <input type="range" class="range-slider range-slider-min" step="10000">
+            <input type="range" class="range-slider range-slider-max" step="10000">
+            <div class="slider-track"><div class="track-fill"></div></div>
+          </div>
+        </div>
+
+        <p class="field-note">
+          A handful of postings are filed in USD/GBP/EUR/JPY instead of INR.
+          These sliders convert them to INR internally (at an approximate
+          flat rate) purely so they can be ranked alongside rupee figures —
+          the CTC column always shows each company's number exactly as filed,
+          in its original currency.
+        </p>
+      </details>
+
+      <div class="filter-group">
+        <label for="bondsSelect">Bonds</label>
+        <select id="bondsSelect">
+          <option value="">Any</option>
+          <option value="Yes">Bond required</option>
+          <option value="No">No bond</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="backlogSelect">Backlog eligibility</label>
+        <select id="backlogSelect">
+          <option value="">Any</option>
+          <option value="Eligible">Eligible with backlog</option>
+          <option value="Not Eligible">Not eligible with backlog</option>
+          <option value="Not Specified">Not specified</option>
+        </select>
+        <p class="field-note">
+          Normalized from free-text company responses — treat as best-effort.
+        </p>
+      </div>
+
+      <div class="filter-group">
+        <label for="pwdSelect">Open to PwD / DAP</label>
+        <select id="pwdSelect">
+          <option value="">Any</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="shortlistSelect">Shortlist from resumes</label>
+        <select id="shortlistSelect">
+          <option value="">Any</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="writtenTestSelect">Written test</label>
+        <select id="writtenTestSelect">
+          <option value="">Any</option>
+          <option value="Yes">Required</option>
+          <option value="No">Not required</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="writtenTestModeSelect">Written test mode</label>
+        <select id="writtenTestModeSelect">
+          <option value="">Any</option>
+          <option value="Online">Online</option>
+          <option value="Offline">Offline</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <div class="range-label-row">
+          <label>Deadline</label>
+        </div>
+        <div class="range-inputs">
+          <input type="date" id="deadlineFrom">
+          <span>to</span>
+          <input type="date" id="deadlineTo">
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="results">
+
+      <div class="results-header">
+        <span id="resultCount"></span>
+      </div>
+
+      <div class="table-wrap">
+
+        <table id="noticeTable">
+
+          <thead>
+
+            <tr>
+
+              <th>Company</th>
+
+              <th>Role</th>
+
+              <th>CTC</th>
+
+              <th>Min CGPA</th>
+
+              <th>CV Open</th>
+
+              <th>Deadline</th>
+
+              <th>Open</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="noticeTableBody">
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>
